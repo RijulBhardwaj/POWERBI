@@ -1,37 +1,33 @@
+# Ops & Churn Dashboards
 
+Call-centre and customer-churn dashboards, originally built in Power BI (PwC Switzerland data-visualisation course), rebuilt as an interactive Streamlit app that opens in any browser, no Power BI needed.
 
-# Power BI Dashboard Project
-
-## Overview
-This repository hosts a Power BI project designed to create interactive and insightful dashboards for visualizing key performance metrics. These dashboards help in identifying data trends, monitoring performance, and supporting data-driven decision-making.
+**For:** ops/CX managers and retention teams who want answer-rate, satisfaction and staffing views, plus a prioritised list of customers at risk.
 
 ## Features
-- **Interactive Visualizations**: Includes a variety of visualizations like bar charts, line graphs, and pie charts.
-- **Data Connectivity**: Connects to various data sources such as Excel, SQL databases, and online services.
-- **Customizable Dashboards**: Dashboards can be tailored to focus on specific metrics.
-- **Real-time Data Analysis**: Supports data refresh for real-time insights.
+- **Call centre:** calls, answer rate, avg speed of answer, avg satisfaction (answered calls), resolution rate; per agent / topic / day / month; weekday x hour volume heatmap with busiest hour/day and the hour with the highest abandonment. Filters: agent, topic, date range.
+- **Churn:** churn rate and monthly revenue lost; churn by contract, tenure band, internet service, payment method and add-on services. Filters: contract, internet service, tenure.
+- **Churn model:** class-weighted logistic regression, held-out ROC AUC / precision / recall, top drivers, and a "customers to call first" list (currently retained customers ranked by churn probability x monthly charge) with CSV download.
 
-## Key Dashboards
-- **Sales Performance**: Tracks sales data, trends, and key metrics.
-- **Customer Satisfaction**: Analyzes customer feedback and satisfaction scores.
-- **Operations**: Monitors metrics like average handling time and call abandonment rates.
+## Metrics (measured here)
+Model: stratified 80/20 split of the 7,043 customers (seed 42), metrics on the 1,409 held-out customers at threshold 0.5: **AUC 0.929, precision 0.631, recall 0.874** (26.5% base churn rate). The call list uses 5-fold out-of-fold probabilities. Caveat: `numTechTickets` is a very strong predictor, which may reflect the dataset being partly synthetic; treat the AUC as dataset-specific, not as a production expectation.
+Call centre (all 5,000 calls): answer rate 81.1%, avg speed of answer 67.5 s, avg satisfaction 3.40/5, busiest hour 13:00, busiest day Monday.
 
-## Getting Started
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/your-username/powerbi-dashboard-project.git
-   ```
-2. **Install Power BI Desktop**: Download and install [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
-3. **Open the Power BI File**: Open the `.pbix` file in Power BI Desktop to view and interact with the dashboards.
+## Data and licence
+`01 Call-Center-Dataset.xlsx` (5,000 calls, Jan-Mar 2021) and `02 Churn-Dataset.xlsx` (7,043 customers, Telco-customer-churn style with two added ticket columns) came with the course material. No licence or source statement was included in the repo; confirm redistribution rights before reusing them. Revenue lost is the monthly charge of customers flagged `Churn = Yes`.
 
-## Usage
-- **Data Refresh**: Click the "Refresh" button in Power BI Desktop to update data.
-- **Customization**: Modify existing visuals or add new ones as needed using the Power BI editor.
+## Original Power BI files
+[Call Center Solution.pbix](Call%20Center%20Solution.pbix) | [Customer Churn and Risk Analysis.pbix](Customer%20Churn%20and%20Risk%20Analysis.pbix) | [pwctask1.pbix](pwctask1.pbix) | [pwctask2.pbix](pwctask2.pbix) | [pwctask3.pbix](pwctask3.pbix) | [pwctask4.pbix](pwctask4.pbix). Open with Power BI Desktop. See [POWERBI.md](POWERBI.md).
 
-## Contributing
-Contributions are welcome! Please fork the repository, create a new branch for your feature or bug fix, and submit a pull request.
+## Limitations
+Single 3-month call window; no call timestamps beyond start hour; unanswered calls have no speed/satisfaction; the model is a simple baseline with no calibration or cost-based threshold.
 
-## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+## Run locally
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+python -m pytest
+```
 
-
+## Deploy
+share.streamlit.io, main file `streamlit_app.py`.
