@@ -1,8 +1,27 @@
 # Ops & Churn Dashboards
 
+[![ci](https://github.com/RijulBhardwaj/powerbi/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/powerbi/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/powerbi&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
 Call-centre and customer-churn dashboards, originally built in Power BI (PwC Switzerland data-visualisation course), rebuilt as an interactive Streamlit app that opens in any browser, no Power BI needed.
 
 **For:** ops/CX managers and retention teams who want answer-rate, satisfaction and staffing views, plus a prioritised list of customers at risk.
+
+### Screenshots
+
+<img src="docs/screenshots/callcentre_trend.png" width="49%" alt="Call centre: trend view">
+<img src="docs/screenshots/erlang.png" width="49%" alt="Call centre: Erlang C staffing planner">
+<img src="docs/screenshots/churn.png" width="49%" alt="Churn: model, drivers and retention economics">
+
+## Quick start
+
+```bash
+pip install -r requirements-dev.txt
+streamlit run streamlit_app.py
+python -m pytest -q
+```
+
+Python 3.13. Or deploy it in one tap with the button above.
 
 ## Features
 - **Call centre:** calls, answer rate, avg speed of answer, avg satisfaction (answered calls), resolution rate; per agent / topic / day / month; weekday x hour volume heatmap with busiest hour/day and the hour with the highest abandonment. Filters: agent, topic, date range.
@@ -49,4 +68,11 @@ ruff check .
 ```
 
 ## Deploy
-share.streamlit.io: branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13, no secrets needed. Sets `OMP_NUM_THREADS=1` in code to avoid OpenMP hangs on shared hosts.
+
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/powerbi&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
+share.streamlit.io: repository `RijulBhardwaj/powerbi`, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. Secrets: none. The app sets `OMP_NUM_THREADS=1` in code to avoid OpenMP hangs on shared hosts.
+
+## Tests
+
+`python -m pytest -q` and `ruff check .`: 13 tests (metrics, Erlang C, churn model and economics, AppTest smoke tests).
