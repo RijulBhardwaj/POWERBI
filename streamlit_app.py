@@ -86,7 +86,7 @@ def call_centre_page():
         msg = f"Busiest hour: **{si['busiest_hour']}:00**. Busiest day: **{si['busiest_day']}**."
         if si["worst_hour"] is not None:
             msg += f" Highest abandonment: **{si['worst_hour']}:00** ({si['worst_hour_abandon']:.1%} unanswered)."
-        st.info(msg + " Schedule extra agents ahead of these slots.")
+        st.info(msg)
         hr = cc.by_group(f, "hour")
         st.plotly_chart(px.bar(hr, x="hour", y="calls", color="answer_rate", title="Calls and answer rate by hour"), use_container_width=True)
     with t4:
@@ -112,8 +112,7 @@ def erlang_tab(f):
     m[0].metric("Peak agents on the phones", int(peak["agents"]))
     m[1].metric("Peak rostered (with shrinkage)", int(peak["rostered"]))
     m[2].metric("Peak hour", f"{int(peak['hour'])}:00")
-    st.plotly_chart(px.bar(plan, x="hour", y=["agents", "rostered"], barmode="group",
-                           title="Agents required per hour of day"), use_container_width=True)
+    st.plotly_chart(px.bar(plan, x="hour", y=["agents", "rostered"], barmode="group"), use_container_width=True)
     show = plan.rename(columns={"calls_per_hour": "calls/hour", "aht_s": "AHT (s)"}).round(3)
     st.dataframe(show, hide_index=True)
     if scale == 1.0 and peak["load"] < 1:
@@ -166,7 +165,7 @@ def model_tab(df, f):
                "Churn rate is 20% with 0 tech tickets but 66-100% with 1+, and `numAdminTickets` carries no signal. "
                "These two columns are not in the original IBM Telco data (added in the course file), and tickets may be "
                "logged as a consequence of leaving (target leakage) or be synthetic. The app scores customers "
-               "WITHOUT ticket columns by default.")
+               "without ticket columns by default.")
     st.plotly_chart(px.bar(ch.ticket_audit(df), x="numTechTickets", y="churn_rate", range_y=[0, 1],
                            title="Churn rate by number of tech tickets"), use_container_width=True)
     st.subheader("Model comparison (held-out 20%, 1,409 customers)")
@@ -201,7 +200,7 @@ def retention_tab(df, f):
     cost = c[3].slider("Cost per call ($)", 1.0, 50.0, 6.0, 1.0)
     budget = c[4].slider("Call budget ($)", 0, 20000, 3000, 250)
     st.caption("EV per customer = P(churn) x CLV x save rate - call cost, with CLV = monthly charge x margin x horizon. "
-               "The save rate is an ASSUMED uplift (extra share of would-be churners a call keeps); this dataset has no "
+               "The save rate is an assumed uplift (extra share of would-be churners a call keeps); this dataset has no "
                "campaign/control group, so it cannot be measured here. Calls go to the highest EV first while EV > 0 and the budget lasts.")
     rv = ch.retention_value(df, sc["oof_prob"], margin, horizon, save, cost, budget)
     rv = rv[rv["customerID"].isin(f["customerID"])]
