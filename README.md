@@ -2,8 +2,8 @@
 
 **Live app:** [https://rijulbhardwaj-powerbi-streamlit-app-ccr-89469e25-qxfhkm-fnfwrt.streamlit.app/](https://rijulbhardwaj-powerbi-streamlit-app-ccr-89469e25-qxfhkm-fnfwrt.streamlit.app/)
 
-[![ci](https://github.com/RijulBhardwaj/powerbi/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/powerbi/actions/workflows/ci.yml)
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/powerbi&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+[![ci](https://github.com/RijulBhardwaj/powerbi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RijulBhardwaj/powerbi/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/powerbi&branch=main&mainModule=streamlit_app.py)
 
 Call-centre and customer-churn dashboards, originally built in Power BI as coursework for a PwC Switzerland data-visualisation course, and rebuilt as an interactive Streamlit app that opens in any browser with no Power BI needed. The original `.pbix` reports are kept alongside.
 
@@ -93,9 +93,9 @@ ruff check .
 
 13 tests cover metrics, Erlang C, the churn model and economics, and AppTest smoke tests.
 
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/powerbi&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/powerbi&branch=main&mainModule=streamlit_app.py)
 
-share.streamlit.io: repository `RijulBhardwaj/powerbi`, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. Secrets: none. The app sets `OMP_NUM_THREADS=1` in code to avoid OpenMP hangs on shared hosts.
+share.streamlit.io: repository `RijulBhardwaj/powerbi`, branch `main`, main file `streamlit_app.py`, Python 3.13. Secrets: none. The app sets `OMP_NUM_THREADS=1` in code to avoid OpenMP hangs on shared hosts.
 
 ## Project structure
 
