@@ -1,0 +1,18 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "POWERBI"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/POWERBI"
+url: "https://github.com/RijulBhardwaj/POWERBI"
+abstract: "Power BI coursework dashboards (operations and churn analysis) with a Streamlit viewer."
+keywords:
+  - "business-intelligence"
+  - "dashboard"
+  - "data-visualization"
+  - "power-bi"
+  - "streamlit"
